@@ -8,6 +8,7 @@
     --texto-secundario: #AAA3BC;
     --borda: #403B54;
     --fonte-codigo: "Courier New", monospace;
+    --sombra: 0 18px 45px rgba(8, 7, 14, 0.28);
 }
 
 * {
@@ -20,11 +21,18 @@ html {
     scroll-behavior: smooth;
 }
 
+section {
+    scroll-margin-top: 74px;
+}
+
 body {
     background-color: var(--fundo);
     color: var(--texto);
     font-family: Arial, Helvetica, sans-serif;
     line-height: 1.6;
+    background-image:
+        radial-gradient(circle at 85% 12%, rgba(199, 146, 234, 0.07), transparent 24rem),
+        radial-gradient(circle at 8% 52%, rgba(145, 215, 194, 0.04), transparent 20rem);
 }
 
 a {
@@ -43,11 +51,12 @@ ul {
 }
 
 .header {
-    background-color: var(--fundo);
+    background-color: rgba(23, 21, 34, 0.92);
     border-bottom: 1px solid var(--borda);
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: 100;
+    backdrop-filter: blur(14px);
 }
 
 .nav {
@@ -92,10 +101,30 @@ ul {
     color: var(--texto-secundario);
     font-size: 14px;
     transition: color 0.2s;
+    position: relative;
 }
 
 .menu a:hover {
     color: var(--menta);
+}
+
+.menu a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: -7px;
+    height: 2px;
+    background: var(--menta);
+    transition: right 0.2s;
+}
+
+.menu a:hover::after {
+    right: 0;
+}
+
+.menu-toggle {
+    display: none;
 }
 
 .inicio {
@@ -105,6 +134,7 @@ ul {
     justify-content: space-between;
     gap: 70px;
     padding: 70px 0;
+    position: relative;
 }
 
 .inicio-texto {
@@ -140,6 +170,7 @@ ul {
     max-width: 520px;
     color: var(--texto-secundario);
     margin-bottom: 30px;
+    font-size: 17px;
 }
 
 .botoes {
@@ -154,6 +185,11 @@ ul {
     font-size: 14px;
     font-weight: bold;
     transition: background-color 0.2s, color 0.2s;
+    transition: transform 0.2s, background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.botao:hover {
+    transform: translateY(-2px);
 }
 
 .botao-principal {
@@ -184,6 +220,8 @@ ul {
     border: 1px solid var(--borda);
     border-radius: 8px;
     overflow: hidden;
+    box-shadow: var(--sombra);
+    transform: rotate(0.5deg);
 }
 
 .editor-topo {
@@ -261,6 +299,7 @@ ul {
 .secao {
     padding: 90px 0;
     border-top: 1px solid var(--borda);
+    position: relative;
 }
 
 .titulo-secao {
@@ -283,6 +322,9 @@ ul {
     display: grid;
     gap: 16px;
     color: var(--texto-secundario);
+    padding: 28px 32px;
+    border-left: 2px solid var(--roxo);
+    background: linear-gradient(90deg, rgba(41, 37, 56, 0.72), transparent);
 }
 
 .sobre-conteudo strong {
@@ -306,10 +348,13 @@ ul {
     align-items: center;
     text-align: center;
     padding: 20px;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
 .habilidade-card:hover {
     border-color: var(--roxo);
+    transform: translateY(-5px);
+    box-shadow: var(--sombra);
 }
 
 .habilidade-icone {
@@ -333,10 +378,13 @@ ul {
     border: 1px solid var(--borda);
     border-radius: 8px;
     overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
 .projeto-card:hover {
     border-color: var(--roxo);
+    transform: translateY(-5px);
+    box-shadow: var(--sombra);
 }
 
 .projeto-imagem {
@@ -347,6 +395,16 @@ ul {
     align-items: center;
     justify-content: center;
     position: relative;
+    overflow: hidden;
+}
+
+.projeto-imagem::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 1px solid rgba(199, 146, 234, 0.12);
+    border-radius: 50%;
 }
 
 .arquivo-pasta {
@@ -507,20 +565,17 @@ ul {
         padding: 16px 0;
     }
 
-    .menu {
-        width: 100%;
-        justify-content: space-between;
-        gap: 10px;
-    }
-
     .inicio {
         flex-direction: column;
         align-items: flex-start;
         gap: 40px;
+        min-height: auto;
     }
 
     .editor {
         width: 100%;
+        max-width: 430px;
+        transform: none;
     }
 
     .projetos-grid {
@@ -529,55 +584,182 @@ ul {
 }
 
 @media (max-width: 600px) {
+    section {
+        scroll-margin-top: 64px;
+    }
+
     .container {
-        width: 92%;
+        width: calc(100% - 32px);
+    }
+
+    .nav {
+        min-height: 64px;
+        position: relative;
+        align-items: center;
+        flex-direction: row;
+        padding: 12px 0;
+    }
+
+    .logo {
+        font-size: 17px;
+        max-width: calc(100% - 54px);
+    }
+
+    .menu-toggle {
+        width: 42px;
+        height: 42px;
+        border: 1px solid var(--borda);
+        border-radius: 8px;
+        background: var(--card);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        cursor: pointer;
+    }
+
+    .menu-toggle span {
+        width: 18px;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--texto);
+        transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
     }
 
     .menu {
-        overflow-x: auto;
-        padding-bottom: 4px;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        padding: 12px;
+        border: 1px solid var(--borda);
+        border-radius: 8px;
+        background: rgba(41, 37, 56, 0.98);
+        box-shadow: var(--sombra);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: opacity 0.2s, visibility 0.2s, transform 0.2s;
     }
 
-    .menu li {
-        flex-shrink: 0;
+    .menu.menu-aberto {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .menu a {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        font-size: 13px;
+    }
+
+    .menu a::after {
+        display: none;
+    }
+
+    .menu a:hover,
+    .menu a:focus-visible {
+        border-color: var(--borda);
+        background: rgba(199, 146, 234, 0.08);
+        color: var(--menta);
     }
 
     .inicio {
         min-height: auto;
-        padding: 54px 0;
+        padding: 48px 0 58px;
+        gap: 34px;
+    }
+
+    .saudacao {
+        font-size: 13px;
+        margin-bottom: 8px;
     }
 
     .inicio h1 {
-        font-size: 54px;
+        font-size: 48px;
     }
 
     .inicio h2 {
         font-size: 19px;
+        margin: 14px 0;
+    }
+
+    .apresentacao {
+        font-size: 15px;
+        margin-bottom: 24px;
     }
 
     .botoes {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
+        width: 100%;
     }
 
     .botao {
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         text-align: center;
     }
 
     .editor {
-        overflow-x: auto;
+        width: 100%;
+        max-width: none;
     }
 
     .codigo {
-        min-width: 390px;
+        min-width: 0;
+        padding: 18px 12px;
+    }
+
+    .linha {
+        min-height: 31px;
+        font-size: 12px;
+        white-space: normal;
+    }
+
+    .numero {
+        width: 26px;
+        margin-right: 8px;
     }
 
     .secao {
         padding: 64px 0;
     }
 
+    .titulo-secao {
+        margin-bottom: 28px;
+    }
+
     .titulo-secao h2 {
         font-size: 28px;
+    }
+
+    .sobre-conteudo {
+        padding: 20px 18px;
+        font-size: 15px;
     }
 
     .habilidades-grid,
@@ -589,12 +771,26 @@ ul {
         min-height: 120px;
     }
 
+    .projetos-grid {
+        gap: 16px;
+    }
+
     .projeto-cabecalho {
         flex-direction: column;
     }
 
     .projeto-conteudo {
-        min-height: 250px;
+        min-height: 220px;
+        padding: 20px;
+    }
+
+    .projeto-imagem {
+        height: 130px;
+    }
+
+    .contato-links a {
+        min-height: 88px;
+        overflow-wrap: anywhere;
     }
 
     .footer .container {
@@ -602,5 +798,23 @@ ul {
         flex-direction: column;
         justify-content: center;
         gap: 4px;
+    }
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--menta);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
     }
 }

@@ -4,18 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Portfólio de Victor Casali, estudante de Análise e Desenvolvimento de Sistemas e desenvolvedor em formação.">
-    <title>Victor Casali | Desenvolvedor em formação</title>
+    <meta name="theme-color" content="#171522">
+    <title>Victor Casali | Desenvolvedor Web - Python</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="./assets/5338322.png">
 </head>
 <body>
     <header class="header">
         <nav class="nav container" aria-label="Navegação principal">
             <a class="logo" href="#inicio" aria-label="Ir para o início">
-                <span class="logo-simbolo">&lt;</span>victor<span class="logo-simbolo">/&gt;</span>
+                <span class="logo-simbolo">&lt;</span>victorcasali<span class="logo-simbolo">/&gt;</span>
             </a>
 
-            <ul class="menu">
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="menu" id="menu-principal">
                 <li><a href="#inicio">Início</a></li>
                 <li><a href="#sobre">Sobre</a></li>
                 <li><a href="#habilidades">Habilidades</a></li>
@@ -257,5 +265,25 @@
             <p>Desenvolvido por <strong>Victor Casali</strong></p>
         </div>
     </footer>
+
+    <script>
+        const menuToggle = document.querySelector(".menu-toggle");
+        const menu = document.querySelector(".menu");
+
+        menuToggle.addEventListener("click", () => {
+            const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+            menuToggle.setAttribute("aria-expanded", String(!isOpen));
+            menuToggle.setAttribute("aria-label", isOpen ? "Abrir menu" : "Fechar menu");
+            menu.classList.toggle("menu-aberto", !isOpen);
+        });
+
+        menu.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => {
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Abrir menu");
+                menu.classList.remove("menu-aberto");
+            });
+        });
+    </script>
 </body>
 </html>
