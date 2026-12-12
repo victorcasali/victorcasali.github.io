@@ -123,7 +123,7 @@ ul {
     right: 0;
 }
 
-.menu-toggle {
+.nav .menu-toggle {
     display: none;
 }
 
@@ -605,7 +605,7 @@ ul {
         max-width: calc(100% - 54px);
     }
 
-    .menu-toggle {
+    .nav .menu-toggle {
         width: 42px;
         height: 42px;
         border: 1px solid var(--borda);
