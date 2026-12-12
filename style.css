@@ -903,6 +903,19 @@ ul {
         flex-direction: column;
         justify-content: center;
         gap: 4px;
+        position: relative;
+    }
+
+    .footer-coracao {
+        position: absolute;
+        top: -48px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1;
+    }
+
+    .footer-coracao:hover {
+        transform: translateX(-50%) scale(1.08);
     }
 }
 
