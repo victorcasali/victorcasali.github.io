@@ -256,6 +256,13 @@ body.is-locked {
     display: inline-block;
 }
 
+.abertura__dica .abertura__observacao {
+    display: block;
+    font-size: 0.75em;
+    line-height: 1.4;
+    margin-top: 0.35em;
+}
+
 .enfeites {
     position: absolute;
     inset: 0;
