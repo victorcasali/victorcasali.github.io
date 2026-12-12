@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#171522">
     <title>Victor Casali | Desenvolvedor Web - Python</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=4">
     <link rel="icon" type="image/png" sizes="512x512" href="./assets/5338322.png?v=2">
     <link rel="shortcut icon" type="image/png" href="./assets/5338322.png?v=2">
     <link rel="apple-touch-icon" sizes="512x512" href="./assets/5338322.png?v=2">
@@ -265,8 +265,25 @@
     <footer class="footer">
         <div class="container">
             <p>Desenvolvido por <strong>Victor Casali</strong></p>
+            <button class="footer-coracao" type="button" aria-label="Abrir a carta especial" aria-haspopup="dialog" aria-controls="validador-carta">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M12 21.35 10.55 20C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09A5.99 5.99 0 0 1 16.5 3C19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.51L12 21.35Z"/>
+                </svg>
+            </button>
         </div>
     </footer>
+
+    <dialog class="validador-dialog" id="validador-carta" aria-labelledby="validador-titulo">
+        <form class="validador-form" id="form-validador">
+            <button class="validador-fechar" type="button" aria-label="Fechar">×</button>
+            <p class="validador-detalhe">Uma surpresa espera por você</p>
+            <h2 id="validador-titulo">Qual é seu nome?</h2>
+            <label for="nome-destinataria">Digite seu nome para continuar</label>
+            <input id="nome-destinataria" name="nome" type="text" autocomplete="given-name">
+            <p class="validador-feedback" id="validador-feedback" role="status" aria-live="polite"></p>
+            <button class="validador-enviar" type="submit">Continuar</button>
+        </form>
+    </dialog>
 
     <script>
         const menuToggle = document.querySelector(".menu-toggle");
@@ -285,6 +302,42 @@
                 menuToggle.setAttribute("aria-label", "Abrir menu");
                 menu.classList.remove("menu-aberto");
             });
+        });
+
+        const botaoCoracao = document.querySelector(".footer-coracao");
+        const validadorCarta = document.querySelector("#validador-carta");
+        const formularioValidador = document.querySelector("#form-validador");
+        const nomeDestinataria = document.querySelector("#nome-destinataria");
+        const feedbackValidador = document.querySelector("#validador-feedback");
+
+        botaoCoracao.addEventListener("click", () => {
+            feedbackValidador.textContent = "";
+            nomeDestinataria.value = "";
+            validadorCarta.showModal();
+            nomeDestinataria.focus();
+        });
+
+        validadorCarta.querySelector(".validador-fechar").addEventListener("click", () => {
+            validadorCarta.close();
+        });
+
+        validadorCarta.addEventListener("click", (event) => {
+            if (event.target === validadorCarta) {
+                validadorCarta.close();
+            }
+        });
+
+        formularioValidador.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            if (nomeDestinataria.value.trim().toLocaleLowerCase("pt-BR") === "indiara") {
+                window.location.href = "./carta/index.html";
+                return;
+            }
+
+            feedbackValidador.textContent = "Some daqui";
+            nomeDestinataria.focus();
+            nomeDestinataria.select();
         });
     </script>
 </body>
